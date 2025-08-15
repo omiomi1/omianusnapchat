@@ -1,0 +1,132 @@
+/*
+ * style.css
+ *
+ * This file contains custom styles that extend or override Tailwind CSS,
+ * or define base styles for elements not covered by Tailwind's utility classes.
+ * Primarily, Tailwind handles the bulk of the styling through its CDN and JIT mode.
+ */
+
+/* General Body Styles and Font Smoothing */
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh; /* Ensure body takes full viewport height */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Custom Scrollbar for Webkit Browsers */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #FF7043; /* Orange-400 from Tailwind palette */
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #E65100; /* Darker orange on hover */
+}
+
+/* Snap Card Specific Styles for better responsiveness and aspect ratio */
+.snap-card {
+    position: relative;
+    width: 100%;
+    padding-top: 100%; /* 1:1 Aspect Ratio */
+    overflow: hidden;
+    border-radius: 1rem; /* rounded-xl */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-lg */
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.snap-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-xl */
+}
+
+.snap-card img,
+.snap-card video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cover the container, cropping if necessary */
+    border-radius: 1rem; /* Match parent border-radius */
+}
+
+.snap-card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 50%);
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem;
+    color: white;
+    font-size: 0.875rem; /* text-sm */
+    font-weight: 600; /* font-semibold */
+    transition: opacity 0.3s ease-in-out;
+}
+
+.snap-card:not(.snap-viewed) .snap-card-overlay {
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 50%);
+}
+
+.snap-card-status {
+    position: absolute;
+    top: 0.75rem; /* p-3 */
+    right: 0.75rem;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #FF7043; /* Orange-400 */
+    padding: 0.25rem 0.75rem; /* px-3 py-1 */
+    border-radius: 9999px; /* rounded-full */
+    font-size: 0.75rem; /* text-xs */
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px 0 rgba(0,0,0,0.06);
+}
+
+/* Specific styles for modal content to ensure responsiveness without overflow */
+#viewerModal .modal-content {
+    max-width: 90vw; /* Limit width to 90% of viewport */
+    max-height: 90vh; /* Limit height to 90% of viewport */
+    border-radius: 1.5rem; /* rounded-2xl */
+}
+
+#viewerModal .modal-content img,
+#viewerModal .modal-content video {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Ensure the entire image/video is visible */
+}
+
+/* Ensure full height for app section on mobile */
+@media (max-width: 640px) {
+    #appSection {
+        min-height: calc(100vh - 64px); /* Assuming header is around 64px */
+    }
+}
+
+/* Utilities for hiding elements for accessibility but keeping them interactive */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
